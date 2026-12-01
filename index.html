@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaeri｜実習のモヤモヤを、プロセスレコードの考え方で3分ふりかえる</title>
+<meta name="description" content="看護実習・新人看護師のモヤっとした会話を、「相手の言葉」「自分の気持ち」「自分の言葉」の順に並べて3分でふりかえる。インストールなしでその場で1回ためせます。">
+<meta property="og:title" content="Kaeri｜実習のモヤモヤを3分でふりかえる">
+<meta property="og:description" content="プロセスレコードの考え方で、言われたひと言と自分の気持ちを並べてみよう。カエルのけろげろがやさしく返します。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2D6B66">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&family=Klee+One:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#EDF1F1; --paper:#FAFCFC; --ink:#1E292C; --muted:#5D6B6F; --line:#C9D4D5; --rule:#DCE4E5;
+  --accent:#2D6B66; --accent-soft:#DAEAE7;
+  --them:#3F6487; --them-soft:#E1EAF3;
+  --feel:#A65F2A; --feel-soft:#F5E6D7;
+  --me:#2D6B66; --me-soft:#DAEAE7;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --f-display:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-hand:"Klee One","Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:18px 0}
+.top svg{width:34px;height:34px}
+.top b{font-family:var(--f-display);font-size:20px;letter-spacing:.08em}
+.top span{font-size:12px;color:var(--muted)}
+
+/* hero */
+.hero{padding:26px 0 8px}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,7.4vw,44px);line-height:1.42;letter-spacing:.04em}
+.nb{display:inline-block}
+.hero p.lead{margin-top:16px;color:var(--muted);max-width:34em}
+
+/* the process-record sheet: the one bold element */
+.sheet{margin:30px 0 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-position:0 48px}
+.sheet .head{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--line);background:var(--paper)}
+.sheet .head div{font-size:12.5px;font-weight:700;height:48px;padding:0 12px;align-items:center;border-right:1.5px solid var(--line);display:flex;align-items:baseline;gap:6px}
+.sheet .head div:last-child{border-right:0}
+.sheet .head i{font-style:normal;font-family:var(--f-display);font-size:15px}
+.c-them{color:var(--them)} .c-feel{color:var(--feel)} .c-me{color:var(--me)}
+.sheet .row{display:grid;grid-template-columns:repeat(3,1fr);min-height:150px}
+.sheet .cell{padding:0 12px 14px;border-right:1.5px solid var(--line);font-family:var(--f-hand);font-size:17px;line-height:36px}
+.sheet .cell:last-child{border-right:0}
+.sheet .tag{display:inline-block;font-family:var(--f-body);font-size:12px;line-height:1.6;padding:1px 9px;border-radius:999px;background:var(--feel-soft);color:var(--feel);margin:0 4px 4px 0}
+.sheet .frog{position:absolute;right:-6px;bottom:-34px;width:86px}
+.sheet .note{position:absolute;right:76px;bottom:-26px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;font-family:var(--f-hand);font-size:14px;line-height:1.5;max-width:58%}
+@media (max-width:520px){
+  .sheet .row{grid-template-columns:1fr}
+  .sheet .head{display:none}
+  .sheet{background-image:none}
+  .sheet .cell{border-right:0;border-bottom:1.5px dashed var(--line);line-height:1.9;padding:12px 14px}
+  .sheet .cell::before{display:block;font-family:var(--f-body);font-size:12px;font-weight:700;margin-bottom:2px}
+  .sheet .cell.c1::before{content:"相手の言葉";color:var(--them)}
+  .sheet .cell.c2::before{content:"わたしの気持ち";color:var(--feel)}
+  .sheet .cell.c3::before{content:"わたしの言葉";color:var(--me)}
+  .sheet .note{position:static;margin:14px 80px 12px 14px;display:block;max-width:none}
+  .sheet .frog{bottom:-18px}
+}
+
+/* buttons */
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:58px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:14px 26px;cursor:pointer;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.small{font-size:13px;color:var(--muted)}
+
+section{padding:64px 0 8px}
+h2{font-family:var(--f-display);font-size:clamp(22px,5.4vw,28px);line-height:1.5;letter-spacing:.04em;margin-bottom:12px}
+
+/* trial */
+.trial{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 24px;margin-top:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--rule)}
+.steps span.on{background:var(--accent)}
+.q{font-weight:700;font-size:17px;margin-bottom:4px}
+.q small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+textarea,input[type=text]{width:100%;font:inherit;font-family:var(--f-hand);font-size:18px;line-height:1.7;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);resize:vertical;margin-top:10px}
+textarea:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--feel-soft);background:var(--feel-soft);color:var(--feel);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--feel);border-color:var(--feel);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.panel[hidden]{display:none}
+.warn{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+.result .sheet{margin-top:8px}
+.reply{display:flex;gap:12px;align-items:flex-start;margin-top:24px}
+.reply svg{flex:0 0 64px;width:64px}
+.bubble{background:var(--accent-soft);border-radius:4px 18px 18px 18px;padding:12px 16px;font-family:var(--f-hand);font-size:17px;line-height:1.8}
+.next{margin-top:22px;border-top:1.5px dashed var(--line);padding-top:18px}
+.done{margin-top:20px;padding:18px;border-radius:14px;background:var(--bg)}
+.done p{margin-bottom:12px}
+@media (prefers-reduced-motion:no-preference){
+  .reveal{animation:rise .5s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* tips */
+.tips{list-style:none;margin-top:18px;counter-reset:t}
+.tips li{position:relative;padding:16px 0 16px 46px;border-top:1.5px solid var(--rule)}
+.tips li:last-child{border-bottom:1.5px solid var(--rule)}
+.tips li::before{counter-increment:t;content:counter(t);position:absolute;left:4px;top:14px;font-family:var(--f-display);font-size:22px;color:var(--accent)}
+.tips b{display:block;font-size:16.5px}
+.tips p{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* app */
+.app{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}
+.app p{max-width:36em}
+.faq dt{font-weight:700;margin-top:18px}
+.faq dd{color:var(--muted);font-size:15px}
+
+footer{margin-top:72px;padding:28px 0 40px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <svg viewBox="0 -10 220 272" aria-hidden="true"><use href="#frog"/></svg>
+  <div><b>Kaeri</b><br><span>実習のモヤモヤを、3分でふりかえる</span></div>
+</header>
+
+<main>
+<div class="hero">
+  <h1><span class="nb">あの場面で</span><span class="nb">言われたひと言、</span><br><span class="nb">ちゃんと</span><span class="nb">並べてみよう。</span></h1>
+  <p class="lead">プロセスレコードの考え方で、「相手の言葉」「わたしの気持ち」「わたしの言葉」を順番に書くだけ。どこで気持ちがすれ違ったのかが、少しずつ見えてきます。</p>
+
+  <div class="sheet" aria-label="記入例">
+    <div class="head">
+      <div class="c-them"><i>1</i>相手の言葉</div>
+      <div class="c-feel"><i>2</i>わたしの気持ち</div>
+      <div class="c-me"><i>3</i>わたしの言葉</div>
+    </div>
+    <div class="row">
+      <div class="cell c1">指導者さん「で、その根拠は？」</div>
+      <div class="cell c2"><span class="tag">焦り</span><span class="tag">恥ずかしい</span><br>頭がまっしろになった</div>
+      <div class="cell c3">「えっと…すみません、調べてきます」</div>
+    </div>
+    <div class="note">焦ったのは、まじめに向き合ってたからだよ</div>
+    <svg class="frog" viewBox="0 -10 220 272" aria-hidden="true"><use href="#frog"/></svg>
+  </div>
+
+  <div class="cta">
+    <a class="btn primary" href="#try">いま1回ためす（3分）</a>
+    <a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6830000882?pt=129721677&amp;ct=web_lp&amp;mt=8">App Storeで入手（無料）</a>
+  </div>
+  <p class="small">ためすのにインストールは要りません。Androidでもこのページで使えます。</p>
+</div>
+
+<section id="try" aria-labelledby="try-h">
+  <h2 id="try-h">今日のひと場面を、ここで並べてみる</h2>
+  <p class="small">書いた内容はどこにも送られず、ページを閉じると消えます。患者さんのお名前など、個人が特定できることは書かないでね。</p>
+
+  <div class="trial" id="trial">
+    <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+    <div class="panel" data-step="1">
+      <p class="q"><span class="c-them">相手の言葉</span>は？<small>言われたとおりに。うろ覚えでも大丈夫。</small></p>
+      <label class="sr" for="t-them" hidden>相手の言葉</label>
+      <textarea id="t-them" rows="2" maxlength="120" placeholder="例：もっと患者さんを見てね"></textarea>
+      <input type="text" id="t-who" maxlength="20" placeholder="だれに？（例：指導者さん・先輩・患者さん）" aria-label="相手">
+      <div class="nav"><span></span><button class="btn primary" data-next="2" disabled>次へ</button></div>
+    </div>
+
+    <div class="panel" data-step="2" hidden>
+      <p class="q">そのときの<span class="c-feel">わたしの気持ち</span>は？<small>近いものを1つか2つ。ことばにならなくても大丈夫。</small></p>
+      <div class="chips" id="chips"></div>
+      <textarea id="t-feel" rows="2" maxlength="120" placeholder="ひとことメモ（なくてもOK）"></textarea>
+      <div class="nav"><button class="btn ghost" data-next="1">もどる</button><button class="btn primary" data-next="3" disabled>次へ</button></div>
+    </div>
+
+    <div class="panel" data-step="3" hidden>
+      <p class="q">そのとき<span class="c-me">わたしが返した言葉</span>は？<small>言えなかったなら「言えなかった」でOK。</small></p>
+      <textarea id="t-me" rows="2" maxlength="120" placeholder="例：はい…すみません"></textarea>
+      <div class="nav"><button class="btn ghost" data-next="2">もどる</button><button class="btn primary" id="finish">並べてみる</button></div>
+    </div>
+
+    <div class="panel result" data-step="4" hidden>
+      <div class="sheet" aria-label="あなたのふりかえり">
+        <div class="head">
+          <div class="c-them"><i>1</i>相手の言葉</div>
+          <div class="c-feel"><i>2</i>わたしの気持ち</div>
+          <div class="c-me"><i>3</i>わたしの言葉</div>
+        </div>
+        <div class="row">
+          <div class="cell c1" id="r-them"></div>
+          <div class="cell c2" id="r-feel"></div>
+          <div class="cell c3" id="r-me"></div>
+        </div>
+      </div>
+      <div class="reply reveal">
+        <svg viewBox="0 -10 220 272" aria-hidden="true"><use href="#frog"/></svg>
+        <p class="bubble" id="r-reply" aria-live="polite"></p>
+      </div>
+      <div class="next">
+        <p class="q">次に同じ場面があったら、どんなひと言を返してみたい？<small>思いつかなければ、とばして大丈夫。</small></p>
+        <input type="text" id="t-next" maxlength="60" placeholder="例：「どこを見ればいいか、教えてください」">
+      </div>
+      <div class="done">
+        <p>これで1回分のふりかえりができました。アプリなら、この記録が残って、どんな場面で気持ちが動きやすいかもあとから見られます。</p>
+        <a class="btn primary" href="https://apps.apple.com/app/apple-store/id6830000882?pt=129721677&amp;ct=web_trial&amp;mt=8">続きはアプリで（iPhone・無料）</a>
+        <p class="small" style="margin-top:12px">Androidの方は、このページでいつでもためせます。<button class="btn ghost" id="again" style="padding:6px 16px;font-size:14px;margin-left:6px">もう1回ためす</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tips-h">
+  <h2 id="tips-h">プロセスレコードで手が止まったときのコツ</h2>
+  <p class="small">実習で書くプロセスレコードにも、毎日の会話のふりかえりにも使える考え方です。学校の書式や提出のルールは、先生の指示に合わせてね。</p>
+  <ol class="tips">
+    <li><b>相手の言葉は、言われたとおりに書く</b><p>要約せずにそのまま書くと、あとで「自分がどう受け取ったか」との違いが見えやすくなります。</p></li>
+    <li><b>気持ちは、ひとつの単語から</b><p>「焦り」「怖い」「申し訳ない」など1語を先に決めて、理由はそのあとに足すと書きやすくなります。</p></li>
+    <li><b>言えた言葉と、言えなかった言葉を分ける</b><p>口に出した言葉の横に、心の中で思っていたことも書いておくと、気持ちと行動のずれに気づけます。</p></li>
+    <li><b>「なぜ？」は、責めるためじゃなく次のひと言のために</b><p>うまくいかなかった理由を探すより、「次はどう返したいか」を1行書くと、ふりかえりが前向きに終われます。</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="app-h">
+  <h2 id="app-h">アプリでできること</h2>
+  <div class="app">
+    <p>Kaeri（かえり）は、モヤっとした会話を3分でふりかえるiPhoneアプリです。言えない気持ちはカエルのけろげろに「鳴いて」置いていけて、落ち着いたら3つの欄でふりかえれます。記録はあなたのiPhoneの中だけに保存され、アカウント登録もありません。</p>
+    <div class="cta" style="margin-top:14px"><a class="btn primary" href="https://apps.apple.com/app/apple-store/id6830000882?pt=129721677&amp;ct=web_bottom&amp;mt=8">App Storeで入手（無料）</a></div>
+  </div>
+  <dl class="faq">
+    <dt>実習の提出用のプロセスレコードを作ってくれるの？</dt>
+    <dd>いいえ。Kaeriは自分の気持ちを整理するための道具です。提出する記録は、ここで気づいたことをヒントに、自分の言葉で書いてね。</dd>
+    <dt>Androidで使える？</dt>
+    <dd>アプリは今のところiPhoneだけです。Androidの方は、このページのお試しをいつでも使えます。</dd>
+    <dt>書いた内容はだれかに見られる？</dt>
+    <dd>このページで書いた内容は送信されず、閉じると消えます。アプリでは、記録はiPhoneの中だけに保存されます。</dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p>Kaeriは、看護教育で使われている「プロセスレコード」というふりかえりの方法から着想を得て作られたセルフケアの道具です。医療やカウンセリングの代わりではありません。</p>
+  <p>お問い合わせ：<a href="mailto:kaeri.app.support@gmail.com">kaeri.app.support@gmail.com</a></p>
+</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="frog" viewBox="0 -10 220 272">
+    <ellipse cx="72" cy="248" rx="28" ry="10" fill="#7DB862" stroke="#3A372F" stroke-width="5"/>
+    <ellipse cx="148" cy="248" rx="28" ry="10" fill="#7DB862" stroke="#3A372F" stroke-width="5"/>
+    <path d="M110 40 C175 40 205 85 205 150 C205 215 170 245 110 245 C50 245 15 215 15 150 C15 85 45 40 110 40 Z" fill="#8CC26E" stroke="#3A372F" stroke-width="7"/>
+    <path d="M17 150 q-10 10 -2 22 M203 150 q10 10 2 22" fill="none" stroke="#3A372F" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="70" cy="52" r="30" fill="#8CC26E" stroke="#3A372F" stroke-width="6"/>
+    <path d="M55 58 Q70 40 85 58" fill="none" stroke="#3A372F" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="150" cy="52" r="30" fill="#8CC26E" stroke="#3A372F" stroke-width="6"/>
+    <path d="M135 58 Q150 40 165 58" fill="none" stroke="#3A372F" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="48" cy="120" rx="18" ry="10" fill="#F2A0B4" opacity=".9"/>
+    <ellipse cx="172" cy="120" rx="18" ry="10" fill="#F2A0B4" opacity=".9"/>
+    <path d="M80 118 Q95 101 110 112 Q125 101 140 118 Q110 142 80 118 Z" fill="#E8707E" stroke="#3A372F" stroke-width="4"/>
+    <path d="M66 175 Q66 150 110 150 Q154 150 154 175 Q154 212 110 212 Q66 212 66 175 Z" fill="#FBF3E4" stroke="#3A372F" stroke-width="6"/>
+  </symbol>
+</svg>
+
+<script>
+(function(){
+  var EMO=['焦り','不安','気まずい','戸惑い','申し訳ない','怖い','イライラ','悔しい','悲しい','もどかしい','無力感','恥ずかしい','ほっとした','うれしい','安心','まだ言葉にならない'];
+  var V={'焦り':'焦った','不安':'不安になった','気まずい':'気まずくなった','戸惑い':'戸惑った','申し訳ない':'申し訳なくなった','怖い':'怖くなった','イライラ':'イライラした','悔しい':'悔しくなった','悲しい':'悲しくなった','もどかしい':'もどかしくなった','無力感':'力が抜けるような感じがした','恥ずかしい':'恥ずかしくなった','ほっとした':'ほっとした','うれしい':'うれしくなった','安心':'安心した','まだ言葉にならない':'言葉にならない気持ちになった'};
+  var GOOD=['ほっとした','うれしい','安心'];
+  var $=function(s){return document.querySelector(s)};
+  var picked=[];
+  var chips=$('#chips');
+  EMO.forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=e;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){
+      var i=picked.indexOf(e);
+      if(i>=0){picked.splice(i,1);b.setAttribute('aria-pressed','false')}
+      else{ if(picked.length>=2){var old=picked.shift();chips.querySelectorAll('.chip').forEach(function(c){if(c.textContent===old)c.setAttribute('aria-pressed','false')})}
+        picked.push(e);b.setAttribute('aria-pressed','true')}
+      check();
+    };
+    chips.appendChild(b);
+  });
+  function check(){
+    document.querySelector('[data-step="1"] [data-next="2"]').disabled=!$('#t-them').value.trim();
+    document.querySelector('[data-step="2"] [data-next="3"]').disabled=!(picked.length||$('#t-feel').value.trim());
+  }
+  $('#t-them').addEventListener('input',check);$('#t-feel').addEventListener('input',check);
+  function go(n){
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.step!=String(n)});
+    document.querySelectorAll('.steps span').forEach(function(s,i){s.classList.toggle('on',i<Math.min(n,3))});
+    var f=document.querySelector('.panel[data-step="'+n+'"] textarea, .panel[data-step="'+n+'"] .chip');
+    if(f&&n<4)f.focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){go(+b.dataset.next)}});
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function clip(s,n){s=s.replace(/^[「『]|[」』]$/g,'');return s.length>n?s.slice(0,n)+'…':s}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  $('#finish').onclick=function(){
+    var them=$('#t-them').value.trim(), who=$('#t-who').value.trim(), memo=$('#t-feel').value.trim(), me=$('#t-me').value.trim()||'（言えなかった）';
+    $('#r-them').innerHTML=(who?esc(who)+'「':'「')+esc(them.replace(/^[「『]|[」』]$/g,''))+'」';
+    $('#r-feel').innerHTML=picked.map(function(e){return '<span class="tag">'+esc(e)+'</span>'}).join('')+(memo?'<br>'+esc(memo):'');
+    $('#r-me').textContent=me;
+    var T=clip(them,18), P=who||'相手', F=picked.length?V[picked[0]]:'気持ちが動いた';
+    var good=picked.length&&picked.every(function(e){return GOOD.indexOf(e)>=0});
+    var lines=good
+      ? ['「'+T+'」のところで、'+F+'んだね。けろげろもうれしいよ。',P+'の「'+T+'」に、'+F+'んだね。そのひとこと、覚えておこう。']
+      : ['「'+T+'」って言われたら、'+F+'のも自然なことだよ。',P+'の「'+T+'」で、'+F+'んだね。そう感じるのは、まじめに向き合ってたからだと思う。','「'+T+'」のとき、'+F+'んだね。その気持ち、ちゃんと書けてるよ。'];
+    var r=pick(lines);
+    $('#r-reply').textContent=r;
+    go(4);
+    document.getElementById('try').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  };
+  $('#again').onclick=function(){
+    ['#t-them','#t-who','#t-feel','#t-me','#t-next'].forEach(function(s){$(s).value=''});
+    picked=[];chips.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+    check();go(1);
+  };
+  check();
+})();
+</script>
+</body>
+</html>
